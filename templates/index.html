@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Actualités</h2>
+<ul>
+{% set s = get_section(path="actualites/_index.md") %}
+{% for p in s.pages %}
+  <li><a href="{{ p.permalink }}">{{ p.title }}</a> ({{ p.date }})</li>
+{% endfor %}
+</ul>
+{% endblock %}
